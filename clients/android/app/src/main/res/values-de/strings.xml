@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Sag, was du willst. Freefall tippt, wischt und schreibt auf diesem Handy für dich, mit dem Modell deiner Wahl.</string>
+
+    <string name="h_access">1. Hände und Augen</string>
+    <string name="access_on">Bedienungshilfe ist an: Freefall sieht den Bildschirm und kann tippen.</string>
+    <string name="access_off">Bedienungshilfe ist aus. Freefall braucht sie für Bildschirmfotos und zum Tippen.</string>
+    <string name="open_access">Bedienungshilfen öffnen</string>
+    <string name="access_title">Freefall einschalten</string>
+    <string name="access_message">Unter Einstellungen &gt; Bedienungshilfen Freefall öffnen (unter Installierte Apps oder Heruntergeladene Apps) und einschalten.\n\nFreefall nutzt sie nur, solange eine Sitzung offen ist: für Bildschirmfotos ans Modell und, im Modus Ausführen, zum Tippen, Wischen und Schreiben. In Passwortfelder schreibt Freefall nie. Zweimal Leiser drücken stoppt jederzeit.</string>
+    <string name="access_description">Freefall macht Bildschirmfotos für das gewählte Modell und tippt, wischt und schreibt nur im Modus Ausführen für dich. Zweimal Leiser drücken stoppt.</string>
+
+    <string name="h_model">2. Modell</string>
+    <string name="key_label">API-Schlüssel für %1$s %2$s</string>
+    <string name="key_saved">(gespeichert; neu eingeben ersetzt ihn)</string>
+    <string name="key_hint">Schlüssel einfügen</string>
+    <string name="decider_label">Modell für die Sicherheitsprüfung (local braucht keinen Schlüssel)</string>
+    <string name="privacy_note">Bildschirmfotos dieses Handys und was du sagst gehen an das gewählte Modell, und nur solange eine Sitzung offen ist. Schlüssel bleiben verschlüsselt auf dem Handy.</string>
+    <string name="need_key">Zuerst den API-Schlüssel für %1$s einfügen.</string>
+
+    <string name="h_mode">3. Modus</string>
+    <string name="mode_dry">Probelauf: zeigt, wo es tippen würde, tut nichts</string>
+    <string name="mode_drive">Ausführen: tippt, wischt und schreibt für dich</string>
+    <string name="mode_guide">Erklären: zeigt und erklärt, du tippst</string>
+    <string name="drive_title">Freefall dieses Handy bedienen lassen?</string>
+    <string name="drive_message">Im Modus Ausführen tippt, wischt und schreibt Freefall in jeder App. Vor Senden, Kaufen, Löschen oder Posten fragt es dich. Stopp mit dem Stopp-Knopf oder zweimal Leiser.</string>
+    <string name="drive_yes">Erlauben</string>
+    <string name="cancel">Abbrechen</string>
+
+    <string name="connect">Sitzung starten</string>
+    <string name="disconnect">Sitzung beenden</string>
+    <string name="state_off">Keine Sitzung.</string>
+    <string name="state_starting">Brain startet mit %1$s…</string>
+    <string name="state_ready">Bereit (%1$s). Die Leiste oben über jeder App nutzen oder unten tippen.</string>
+    <string name="state_failed">Beendet: %1$s</string>
+    <string name="speak_answers">Antworten vorlesen</string>
+
+    <string name="h_ask">4. Was soll es tun?</string>
+    <string name="ask_hint">z. B. Einstellungen öffnen und dunkles Design einschalten</string>
+    <string name="ask_note">Nach dem Senden tritt Freefall zur Seite, damit es auf dem Handy arbeiten kann. Die Leiste oben zeigt, was es tut.</string>
+    <string name="talk_description">Sprechen</string>
+    <string name="send">Senden</string>
+    <string name="connect_first">Zuerst eine Sitzung starten.</string>
+    <string name="no_speech">Spracherkennung ist auf diesem Handy nicht verfügbar.</string>
+    <string name="listening">Hört zu…</string>
+    <string name="not_understood">Nicht verstanden</string>
+
+    <string name="stop">Stopp</string>
+    <string name="stopped">Gestoppt.</string>
+    <string name="confirm_title">Freefall möchte: %1$s</string>
+    <string name="allow">Erlauben</string>
+    <string name="deny">Ablehnen</string>
+
+    <string name="channel_session">Sitzung</string>
+    <string name="notification_running">Sitzung offen: das Brain läuft auf diesem Handy.</string>
+</resources>

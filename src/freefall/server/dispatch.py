@@ -244,6 +244,8 @@ class MissingKey(ValueError):
             # The Windows client has no settings screen. The brain keeps the
             # user's environment, and setx keeps the key for every later start.
             super().__init__(f"No key for {name}. Run setx {env} <your key> in a terminal, then start Freefall again.")
+        elif platform == "android":
+            super().__init__(f"No key for {name}. Paste it in the Freefall app under Model.")
         elif platform == "linux":
             super().__init__(f"No key for {name}. Run export {env}=<your key>, then start Freefall from that terminal.")
         else:

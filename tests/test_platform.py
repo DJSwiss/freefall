@@ -51,6 +51,34 @@ def test_macos_prompt_and_the_fallback_to_the_brains_own_os(monkeypatch):
     assert "0-1000 grid" in system_prompt("norm1000", platform="windows")
 
 
+def test_android_prompt_plans_touch_not_shortcuts():
+    p = system_prompt(platform="android")
+    assert "operates an Android phone" in p
+    for touch in (
+        "press back",
+        "press home",
+        "press recents",
+        'open "Name"',
+        "drag X1 Y1 X2 Y2 swipes",
+        "never press shortcuts",
+    ):
+        assert touch in p, touch
+    for desk in ("ctrl+l", "cmd+l", "alt+tab", "Spotlight", "hold KEY", "press ctrl+l"):
+        assert desk not in p, desk
+    assert "Never send, delete, buy, post or submit" in p
+    guide = system_prompt(platform="android", guide=True)
+    assert "their Android phone" in guide and "their Mac" not in guide
+    assert "the user does the tapping and typing" in guide or "tapping" in guide
+    # The phone's back button, not alt+left, for "go back".
+    assert instant._shortcut_keys("back", "android") == ("back",)
+
+
+def test_the_brain_embedded_in_android_is_an_android_brain(monkeypatch):
+    monkeypatch.setattr(platforms, "sys", SimpleNamespace(platform="linux", getandroidapilevel=lambda: 34))
+    assert platforms.local_platform() == "android"
+    assert platforms.resolve_platform(None) == "android"
+
+
 def test_session_create_reads_the_platform(monkeypatch):
     async def create(**extra):
         s = Session(Config(provider="fake", decider="fake"))
@@ -74,7 +102,7 @@ def test_session_create_reads_the_platform(monkeypatch):
         asyncio.run(create(platform="beos"))
     with pytest.raises(ValueError):
         asyncio.run(create(platform=["windows"]))
-    assert PLATFORMS == ("macos", "windows", "linux")
+    assert PLATFORMS == ("macos", "windows", "linux", "android")
 
 
 def test_gate_uses_the_clients_platform_not_the_brains(monkeypatch):

@@ -342,6 +342,35 @@ Swift tests run offline (no capture, no microphone, no posted input; one test st
 cd app && ./scripts/test.sh                # use this rather than plain `swift test` with only the Command Line Tools
 ```
 
+## Phones and tablets
+
+**Android: Freefall on the phone itself (preview).** The Android app
+(`clients/android`, Android 11 or later) embeds the brain and uses an
+accessibility service to see the screen and to tap, swipe and type. It plans
+for touch: taps, swipes, the back, home and recents buttons, and `open "App"`.
+Dry run is the default; Do it acts and asks before sending, buying, deleting
+or posting; Explain only points. Volume down twice stops it. Build, setup and
+the line-to-gesture table: [clients/android/README.md](clients/android/README.md).
+
+**iPhone, iPad and Android: a remote for your computer.** iOS lets no app
+operate other apps, so on an iPhone Freefall works as a remote for the
+Freefall app on your Mac, Windows or Linux computer:
+
+```bash
+freefall remote --listen 0.0.0.0:8767                    # phones on this network
+freefall remote --listen 0.0.0.0:8767 --cert c.pem --key k.pem   # HTTPS: also enables the in-page microphone
+```
+
+It prints a pairing link. Open it on the phone, then Share > Add to Home
+Screen. The page sends tasks to the running app (they run in the app's mode,
+through the same safety checks, and confirmations appear on the computer),
+lists them with their outcome, stops everything with one button, and shows
+the screen live; tapping the picture clicks there. The link carries a random
+token in its fragment, which the browser never sends; the API wants it as a
+Bearer header, and ten wrong tokens in a minute lock that address out.
+`--new-token` unpairs every device. Without `--listen` it serves only this
+computer (127.0.0.1). Nothing runs unless the Freefall app is open.
+
 ## Use it from other agents (MCP)
 
 `freefall mcp` serves MCP over stdio. For HTTP, set `FREEFALL_MCP_TOKEN` to a random secret generated with `openssl rand -hex 32`, start `freefall mcp --http 127.0.0.1:8766`, and send `Authorization: Bearer <token>` on every request to `http://127.0.0.1:8766/mcp`. Put your provider keys in the environment the server starts in. If a client cannot find `freefall`, use the full path from `command -v freefall`.
