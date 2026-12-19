@@ -146,6 +146,8 @@ def is_browser(app: str | None) -> bool:
 
 def _shortcut_keys(name: str, platform: str | None) -> tuple[str, ...]:
     mac = resolve_platform(platform) == "macos"
+    if resolve_platform(platform) == "android" and name == "back":
+        return ("back",)  # the phone's back button
     if name == "back":
         return ("cmd", "[") if mac else ("alt", "left")
     if name == "forward":

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Freefall</string>
+    <string name="tagline">Say what you want. Freefall taps, swipes and types on this phone for you, with the model you pick.</string>
+
+    <string name="h_access">1. Hands and eyes</string>
+    <string name="access_on">Accessibility service is on: Freefall can see the screen and tap.</string>
+    <string name="access_off">Accessibility service is off. Freefall needs it to take screenshots and to tap.</string>
+    <string name="open_access">Open accessibility settings</string>
+    <string name="access_title">Turn on Freefall</string>
+    <string name="access_message">In Settings &gt; Accessibility, open Freefall (under Installed apps or Downloaded apps) and turn it on.\n\nFreefall uses it only while you have a session open: to take screenshots for the model and, in Do it mode, to tap, swipe and type. Password fields are never typed into. Press volume down twice to stop it at any time.</string>
+    <string name="access_description">Freefall takes screenshots for the model you chose and, only in Do it mode, taps, swipes and types for you. Press volume down twice to stop.</string>
+
+    <string name="h_model">2. Model</string>
+    <string name="key_label">API key for %1$s %2$s</string>
+    <string name="key_saved">(saved; type to replace)</string>
+    <string name="key_hint">Paste the key</string>
+    <string name="decider_label">Safety check model (local needs no key)</string>
+    <string name="privacy_note">Screenshots of this phone and what you say go to the model you picked, and only while a session is open. Keys stay encrypted on this phone.</string>
+    <string name="need_key">Paste the API key for %1$s first.</string>
+
+    <string name="h_mode">3. Mode</string>
+    <string name="mode_dry">Dry run: shows where it would tap, does nothing</string>
+    <string name="mode_drive">Do it: taps, swipes and types for you</string>
+    <string name="mode_guide">Explain: points and explains, you tap</string>
+    <string name="drive_title">Let Freefall use this phone?</string>
+    <string name="drive_message">In Do it mode Freefall taps, swipes and types in any app. It asks you before sending, buying, deleting or posting. Stop it with the Stop button or volume down twice.</string>
+    <string name="drive_yes">Allow</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="connect">Start session</string>
+    <string name="disconnect">End session</string>
+    <string name="state_off">No session.</string>
+    <string name="state_starting">Starting the brain with %1$s…</string>
+    <string name="state_ready">Ready (%1$s). Use the bar on top of any app, or type below.</string>
+    <string name="state_failed">Stopped: %1$s</string>
+    <string name="speak_answers">Speak answers aloud</string>
+
+    <string name="h_ask">4. What should it do?</string>
+    <string name="ask_hint">e.g. open Settings and turn on dark mode</string>
+    <string name="ask_note">After you send, Freefall steps aside so it can work on the phone. The bar on top shows what it does.</string>
+    <string name="talk">🎤</string>
+    <string name="talk_description">Talk</string>
+    <string name="send">Send</string>
+    <string name="connect_first">Start a session first.</string>
+    <string name="no_speech">Speech recognition is not available on this phone.</string>
+    <string name="listening">Listening…</string>
+    <string name="not_understood">Did not catch that</string>
+
+    <string name="label_idle">Freefall</string>
+    <string name="stop">Stop</string>
+    <string name="stopped">Stopped.</string>
+    <string name="confirm_title">Freefall wants to: %1$s</string>
+    <string name="allow">Allow</string>
+    <string name="deny">Deny</string>
+
+    <string name="channel_session">Session</string>
+    <string name="notification_running">Session open: the brain runs on this phone.</string>
+</resources>

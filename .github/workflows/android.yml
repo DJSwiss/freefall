@@ -1,0 +1,47 @@
+# The Android app (clients/android): its unit tests and a debug-signed APK as
+# a build artifact. Never published to a store. Read-only token, no secrets,
+# actions pinned by commit like ci.yml.
+name: Android
+
+on:
+  push:
+    branches: [main]
+    paths: ["clients/android/**", "src/freefall/**", "pyproject.toml", ".github/workflows/android.yml"]
+  pull_request:
+    paths: ["clients/android/**", "src/freefall/**", "pyproject.toml", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  apk:
+    name: android-apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      # Chaquopy needs a build Python of the app's minor version (3.13).
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        id: py
+        with:
+          python-version: "3.13"
+      - name: Unit tests and APK
+        working-directory: clients/android
+        env:
+          FREEFALL_BUILD_PYTHON: ${{ steps.py.outputs.python-path }}
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: freefall-android-debug
+          path: clients/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

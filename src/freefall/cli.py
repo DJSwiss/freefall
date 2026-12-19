@@ -1577,6 +1577,18 @@ def build_parser() -> argparse.ArgumentParser:
     mcp = sub.add_parser("mcp", help="expose local brain tools over stdio or HTTP")
     mcp.add_argument("--http", metavar="127.0.0.1:8766")
     mcp.set_defaults(func=cmd_mcp)
+    remote = sub.add_parser(
+        "remote", help="drive the Freefall app on this computer from a phone or tablet (touch web page)"
+    )
+    remote.add_argument(
+        "--listen", default="127.0.0.1:8767", metavar="ADDRESS:PORT", help="0.0.0.0:8767 for phones on this network"
+    )
+    remote.add_argument("--cert", metavar="FILE", help="TLS certificate (PEM): serve HTTPS")
+    remote.add_argument("--key", metavar="FILE", help="its private key (PEM)")
+    remote.add_argument(
+        "--new-token", action="store_true", help="make a new pairing token; paired devices must pair again"
+    )
+    remote.set_defaults(func=cmd_remote)
     from .update import add_parser as add_update_parser
 
     add_update_parser(sub)  # freefall update check|download (design: src/freefall/update.py)
@@ -1921,6 +1933,12 @@ def cmd_speech_model(args):
         return 1
     print("ready", flush=True)
     return 0
+
+
+def cmd_remote(args):
+    from .remote import cmd_remote as run
+
+    return run(args)
 
 
 def cmd_mcp(args):

@@ -43,6 +43,15 @@ _LINUX_SHORTCUTS = """- Press win (the Super key) to open the app search, ctrl+l
 - Use ctrl+c and ctrl+v for the clipboard. press del removes the next character, press backspace the previous one.
 - Shift+Delete deletes files permanently in file managers. Never use destructive shell commands."""
 
+# Android: the screenshot is the phone's screen; the client turns click into a
+# tap, drag into a swipe, scroll into a swipe the other way and press into the
+# phone's own buttons (clients/android).
+_ANDROID_SHORTCUTS = """- This is a touch screen: click X Y taps, double X Y double-taps, click X Y right long-presses, drag X1 Y1 X2 Y2 swipes from the first point to the second, scroll X Y 0 DY scrolls the list under X Y (DY > 0 shows what is further down).
+- press back goes back (it also closes the keyboard, a menu or a dialog), press home shows the home screen, press recents the app switcher, press notifications pulls down the notification shade. There is no ctrl, cmd or alt: never press shortcuts.
+- To open an app, write open "Name" with its name as shown under its icon (open "Chrome", open "Settings"). Never hunt for it on the home screen.
+- Tap a text field before typing into it. press return submits the field (search, go, next); press backspace deletes the last character.
+- An on-screen keyboard can cover the lower half of the screen: press back to hide it before tapping something under it."""
+
 _TEMPLATE = """You are Freefall, an agent that operates a {os_name} computer for the user by emitting short command lines. Each line is executed the moment you finish writing it, while you keep writing.
 
 Reply with command lines ONLY: one command per line, no prose, no numbering, no markdown, no code fences.
@@ -116,6 +125,17 @@ _PROMPTS = {
     "linux": _TEMPLATE.format(
         os_name="Linux", modifier="ctrl", shortcuts=_LINUX_SHORTCUTS, draw=DRAW_SECTION, draw_in_app=DRAW_IN_APP
     ),
+    "android": _TEMPLATE.format(
+        os_name="Android", modifier="ctrl", shortcuts=_ANDROID_SHORTCUTS, draw=DRAW_SECTION, draw_in_app=DRAW_IN_APP
+    )
+    .replace("operates a Android computer", "operates an Android phone")
+    .replace("(e.g. press ctrl+l, press return, press ctrl+shift+t)", "(e.g. press back, press home, press return)")
+    .replace("hold KEY | release KEY    (modifiers only, release what you hold)\n", "")
+    .replace(
+        "hold mouse [left|right|middle] | release mouse   (press or release a button at the pointer; move while held drags)",
+        "hold mouse | release mouse   (put the finger down at the pointer and lift it; move while held drags the finger)",
+    )
+    .replace("use the mouse:", "use your finger:"),
 }
 
 
@@ -247,6 +267,10 @@ def _guide_prompt(platform: str, draw: bool = True) -> str:
     prompt = GUIDE_PROMPT if draw else GUIDE_PROMPT_V1
     if platform == "macos":
         return prompt
+    if platform == "android":
+        return prompt.replace("things on their Mac", "things on their Android phone").replace(
+            "the user does the clicking and typing", "the user does the tapping and typing"
+        )
     return prompt.replace("things on their Mac", f"things on their {PLATFORM_NAMES[platform]} computer")
 
 

@@ -1,4 +1,4 @@
-"""The client's OS, from `platform` in session.create: macos, windows, linux.
+"""The client's OS, from `platform` in session.create: macos, windows, linux, android.
 
 It decides which keyboard the planner writes for (ctrl shortcuts on Windows
 and Linux, where `cmd` is the Windows or Super key), which key combos the
@@ -10,12 +10,17 @@ from __future__ import annotations
 
 import sys
 
-PLATFORMS = ("macos", "windows", "linux")
-PLATFORM_NAMES = {"macos": "macOS", "windows": "Windows", "linux": "Linux"}
+PLATFORMS = ("macos", "windows", "linux", "android")
+PLATFORM_NAMES = {"macos": "macOS", "windows": "Windows", "linux": "Linux", "android": "Android"}
+# Touch platforms: the planner taps and swipes, and keys are the phone's own
+# (back, home, recents, return); there is no physical keyboard to plan for.
+TOUCH_PLATFORMS = ("android",)
 
 
 def local_platform() -> str:
-    """The brain's own OS: Windows when it runs there, else macOS."""
+    """The brain's own OS: Android or Windows when it runs there, else macOS."""
+    if hasattr(sys, "getandroidapilevel"):
+        return "android"  # the brain embedded in the Android app
     return "windows" if sys.platform == "win32" else "macos"
 
 
