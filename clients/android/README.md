@@ -9,7 +9,8 @@ Android 11 or later (API 30: accessibility screenshots and the IME enter action)
 
 ## Setup on the phone
 
-1. Install the APK (CI artifact `freefall-android-debug`, or build it below).
+1. Install the APK (from the `android-*` releases, the CI artifact
+   `freefall-android-debug`, or build it below).
 2. Open Freefall, then **Open accessibility settings** and turn on Freefall
    (under Installed or Downloaded apps). Android warns that the app can see and
    control the screen: that is exactly what it does, and only while a session
@@ -67,6 +68,19 @@ Needs JDK 17+ (21 tested), the Android SDK (platform 36) and Python 3.13 for
 Chaquopy's build step. The APK embeds `src/freefall` straight from this
 repository plus the brain's runtime packages pinned in `app/build.gradle.kts`
 (Pillow from Chaquopy's index, the rest pure Python).
+
+A release build is signed with your own key, kept outside the repository:
+
+```
+keytool -genkeypair -keystore ~/.config/freefall-android/release.jks \
+  -storetype PKCS12 -alias freefall -keyalg RSA -keysize 4096 -validity 10000
+FREEFALL_KEYSTORE=~/.config/freefall-android/release.jks \
+FREEFALL_KEYSTORE_PASSWORD=... ./gradlew assembleRelease
+```
+
+Without `FREEFALL_KEYSTORE` it falls back to the debug key. Keep the keystore
+safe: updates must be signed with the same key, and a phone with the debug
+build must uninstall it before installing the release build.
 
 On an ARM64 Linux host (for example a Raspberry Pi), AAPT2 is x86-64 only: it
 runs under qemu-user with `QEMU_LD_PREFIX` pointing at x86-64 glibc libraries.

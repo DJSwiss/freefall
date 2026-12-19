@@ -6,10 +6,13 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- open "App": find launcher apps by their label. -->
-    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
-
     <queries>
+        <!-- open "App": only apps with a launcher icon, found by their label
+             (no QUERY_ALL_PACKAGES, which Play Protect distrusts). -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>

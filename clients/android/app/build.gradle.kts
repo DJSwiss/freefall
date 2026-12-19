@@ -16,7 +16,7 @@ android {
         // AccessibilityService.takeScreenshot and ACTION_IME_ENTER need Android 11.
         minSdk = 30
         targetSdk = 36
-        versionCode = 1
+        versionCode = 2
         versionName = brainVersion
         ndk {
             // Phones and tablets; x86_64 for the emulator.
@@ -24,12 +24,28 @@ android {
         }
     }
 
+    // The release key lives outside the repository: FREEFALL_KEYSTORE names the
+    // keystore file, FREEFALL_KEYSTORE_PASSWORD, FREEFALL_KEY_ALIAS and
+    // FREEFALL_KEY_PASSWORD open it. Without them a release build is signed
+    // with the debug key, so CI and forks still build.
+    val keystore = System.getenv("FREEFALL_KEYSTORE")?.takeIf { it.isNotBlank() }
+    signingConfigs {
+        if (keystore != null) {
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = System.getenv("FREEFALL_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("FREEFALL_KEY_ALIAS") ?: "freefall"
+                keyPassword = System.getenv("FREEFALL_KEY_PASSWORD")
+                    ?: System.getenv("FREEFALL_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Signed with the debug key until a release key is set up
-            // (FREEFALL_KEYSTORE in CI); never published to a store.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
 
