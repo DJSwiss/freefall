@@ -3,6 +3,7 @@ from a phone. Only the paired device gets in, and every request goes to the
 running app's brain over the control socket, never to a session of its own."""
 
 import json
+import os
 import threading
 import urllib.error
 import urllib.request
@@ -144,7 +145,8 @@ def test_without_the_app_it_says_so(monkeypatch, tmp_path):
 def test_the_token_is_kept_private_and_renewable(tmp_path):
     a = remote.load_token(tmp_path / "data")
     assert len(a) >= 32 and remote.load_token(tmp_path / "data") == a
-    assert (tmp_path / "data" / remote.TOKEN_FILE).stat().st_mode & 0o077 == 0
+    if os.name != "nt":  # Windows has no POSIX mode bits; the profile folder guards it
+        assert (tmp_path / "data" / remote.TOKEN_FILE).stat().st_mode & 0o077 == 0
     assert remote.load_token(tmp_path / "data", renew=True) != a
 
 
